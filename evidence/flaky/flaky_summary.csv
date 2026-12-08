@@ -1,0 +1,3 @@
+﻿phase,total_runs,passed_runs,failed_runs,invalid_runs,pass_rate_percent,failure_rate_percent
+before,20,10,10,0,50.00,50.00
+after,20,20,0,0,100.00,0.00

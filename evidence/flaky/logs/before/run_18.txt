@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Bvrce\OneDrive\Masaüstü\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\Bvrce\OneDrive\Masaüstü\bookstore_project
+configfile: pytest.ini
+collecting ... collected 2 items
+
+experiments/flaky/test_shared_state_before.py::test_initial_inventory PASSED [ 50%]
+experiments/flaky/test_shared_state_before.py::test_place_order PASSED   [100%]
+
+============================== 2 passed in 0.02s ==============================
+

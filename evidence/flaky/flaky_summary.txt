@@ -1,0 +1,18 @@
+FLAKY TEST INVESTIGATION SUMMARY
+============================================================
+
+PHASE: BEFORE
+Total runs: 20
+Passed runs: 10
+Failed runs: 10
+Invalid runs: 0
+Pass rate: 50.00%
+Failure rate: 50.00%
+
+PHASE: AFTER
+Total runs: 20
+Passed runs: 20
+Failed runs: 0
+Invalid runs: 0
+Pass rate: 100.00%
+Failure rate: 0.00%
