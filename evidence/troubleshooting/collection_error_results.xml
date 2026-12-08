@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.273" timestamp="2026-12-09T00:25:02.051643+03:00" hostname="Burceburakg4"><testcase classname="" name="evidence.defect_detection.test_collection.txt" time="0.000"><error message="collection failure">self = WindowsPath('C:/Users/Bvrce/OneDrive/Masaüstü/bookstore_project/evidence/defect_detection/test_collection.txt')
+encoding = 'utf-8', errors = None
+
+    def read_text(self, encoding=None, errors=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors) as f:
+&gt;           return f.read()
+                   ^^^^^^^^
+
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1028: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.utf_8.IncrementalDecoder object at 0x000002775EAF0A10&gt;
+input = b'\xff\xfet\x00e\x00s\x00t\x00s\x00/\x00t\x00e\x00s\x00t\x00_\x00d\x00i\x00s\x00c\x00o\x00u\x00n\x00t\x00.\x00p\x00y\x...0t\x00s\x00 \x00c\x00o\x00l\x00l\x00e\x00c\x00t\x00e\x00d\x00 \x00i\x00n\x00 \x000\x00.\x000\x008\x00s\x00\r\x00\n\x00'
+final = True
+
+&gt;   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+
+&lt;frozen codecs&gt;:322: UnicodeDecodeError</error></testcase></testsuite></testsuites>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="128" time="0.277" timestamp="2026-12-09T00:28:43.853883+03:00" hostname="Burceburakg4"><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D01]" time="0.001" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D02]" time="0.001" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D03]" time="0.001" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D04]" time="0.001" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D05]" time="0.001" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D06]" time="0.000" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D07]" time="0.000" /><testcase classname="tests.test_discount" name="test_discount_decision_table[DT-D08]" time="0.000" /><testcase classname="tests.test_discount" name="test_premium_discount_threshold[BVA-04]" time="0.001" /><testcase classname="tests.test_discount" name="test_premium_discount_threshold[BVA-05]" time="0.003"><failure message="assert 10 == 15&#10; +  where 10 = discount_rate(10000, True, False)">subtotal = 10000, expected = 15
+
+    @pytest.mark.parametrize(
+        "subtotal, expected",
+        [
+            pytest.param(9999, 10, id="BVA-04"),
+            pytest.param(10000, 15, id="BVA-05"),
+            pytest.param(10001, 15, id="BVA-06"),
+        ],
+    )
+    def test_premium_discount_threshold(subtotal, expected):
+        """PR-03, PR-04: Verify the inclusive discount threshold."""
+&gt;       assert discount_rate(subtotal, True, False) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests\test_discount.py:37: AssertionError</failure></testcase><testcase classname="tests.test_discount" name="test_premium_discount_threshold[BVA-06]" time="0.000" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[True-True--500]" time="0.000" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[True-True--1]" time="0.000" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[True-False--500]" time="0.000" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[True-False--1]" time="0.000" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[False-True--500]" time="0.000" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[False-True--1]" time="0.001" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[False-False--500]" time="0.001" /><testcase classname="tests.test_discount" name="test_negative_discount_subtotal[False-False--1]" time="0.001" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[True-True-10-0]" time="0.000" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[True-True-10-1]" time="0.000" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[True-False-10-0]" time="0.001" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[True-False-10-1]" time="0.001" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[False-True-5-0]" time="0.001" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[False-True-5-1]" time="0.001" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[False-False-0-0]" time="0.001" /><testcase classname="tests.test_discount" name="test_minimum_valid_discount_subtotal[False-False-0-1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_valid_order_quantities[BVA-15]" time="0.001" /><testcase classname="tests.test_inventory" name="test_valid_order_quantities[EP-Q03]" time="0.001" /><testcase classname="tests.test_inventory" name="test_valid_order_quantities[BVA-19]" time="0.001" /><testcase classname="tests.test_inventory" name="test_valid_order_quantities[BVA-20]" time="0.001"><failure message="ValueError: insufficient stock">shop = &lt;bookstore.orders.Bookstore object at 0x000001F49E908470&gt;, quantity = 5
+expected_stock = 0, expected_total = 11000
+
+    @pytest.mark.parametrize(
+        "quantity, expected_stock, expected_total",
+        [
+            pytest.param(1, 4, 3000, id="BVA-15"),
+            pytest.param(2, 3, 5000, id="EP-Q03"),
+            pytest.param(4, 1, 9000, id="BVA-19"),
+            pytest.param(5, 0, 11000, id="BVA-20"),
+        ],
+    )
+    def test_valid_order_quantities(
+        shop, quantity, expected_stock, expected_total
+    ):
+        """IN-03, IN-05, IN-06, IN-09 through IN-11."""
+&gt;       total = shop.place("O1", "A", quantity, 2000)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001F49E908470&gt;
+order_id = 'O1', sku = 'A', quantity = 5, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity &lt;= 0 or unit_price &lt;= 0:
+            raise ValueError('invalid order')
+        if quantity &gt;= self.stock[sku]:
+&gt;           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError</failure></testcase><testcase classname="tests.test_inventory" name="test_invalid_order_quantities[EP-Q01]" time="0.001" /><testcase classname="tests.test_inventory" name="test_invalid_order_quantities[BVA-13]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_quantities[BVA-14]" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_quantities[BVA-21]" time="0.001" /><testcase classname="tests.test_inventory" name="test_invalid_order_quantities[EP-Q05]" time="0.001" /><testcase classname="tests.test_inventory" name="test_invalid_unit_prices[EP-P01]" time="0.001" /><testcase classname="tests.test_inventory" name="test_invalid_unit_prices[BVA-16]" time="0.001" /><testcase classname="tests.test_inventory" name="test_invalid_unit_prices[BVA-17]" time="0.001" /><testcase classname="tests.test_inventory" name="test_minimum_valid_unit_price" time="0.000" /><testcase classname="tests.test_inventory" name="test_order_from_empty_stock" time="0.001" /><testcase classname="tests.test_inventory" name="test_order_from_single_unit_stock" time="0.001"><failure message="ValueError: insufficient stock">def test_order_from_single_unit_stock():
+        """BVA-23: IN-06, IN-09, IN-10, IN-11."""
+        shop = Bookstore({"A": 1})
+    
+&gt;       total = shop.place("O1", "A", 1, 2000)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_inventory.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;bookstore.orders.Bookstore object at 0x000001F49E909940&gt;
+order_id = 'O1', sku = 'A', quantity = 1, unit_price = 2000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity &lt;= 0 or unit_price &lt;= 0:
+            raise ValueError('invalid order')
+        if quantity &gt;= self.stock[sku]:
+&gt;           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError</failure></testcase><testcase classname="tests.test_inventory" name="test_unknown_sku_rejected" time="0.001" /><testcase classname="tests.test_inventory" name="test_duplicate_order_id_rejected" time="0.000" /><testcase classname="tests.test_inventory" name="test_invalid_order_preserves_existing_orders" time="0.000" /><testcase classname="tests.test_inventory" name="test_order_pricing_integration[INV-P01]" time="0.000" /><testcase classname="tests.test_inventory" name="test_order_pricing_integration[INV-P02]" time="0.001" /><testcase classname="tests.test_inventory" name="test_order_pricing_integration[INV-P03]" time="0.001" /><testcase classname="tests.test_inventory" name="test_order_pricing_integration[INV-P04]" time="0.001" /><testcase classname="tests.test_inventory" name="test_order_pricing_integration[INV-P05]" time="0.001" /><testcase classname="tests.test_inventory" name="test_multiple_orders_same_sku" time="0.001" /><testcase classname="tests.test_inventory" name="test_orders_for_different_skus" time="0.000" /><testcase classname="tests.test_inventory" name="test_insufficient_remaining_stock" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_place_creates_order" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_ship_placed_order" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_cancel_placed_order" time="0.000" /><testcase classname="tests.test_order_lifecycle" name="test_unknown_order_transition[ST-02]" time="0.000" /><testcase classname="tests.test_order_lifecycle" name="test_unknown_order_transition[ST-03]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_terminal_state_transition[ST-08]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_terminal_state_transition[ST-09]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">placed_shop = &lt;bookstore.orders.Bookstore object at 0x000001F49E90B4A0&gt;
+terminal_operation = 'ship', expected_status = 'SHIPPED'
+invalid_operation = 'cancel'
+
+    @pytest.mark.parametrize(
+        "terminal_operation, expected_status, invalid_operation",
+        [
+            pytest.param(
+                "ship", "SHIPPED", "ship", id="ST-08"
+            ),
+            pytest.param(
+                "ship", "SHIPPED", "cancel", id="ST-09"
+            ),
+            pytest.param(
+                "cancel", "CANCELLED", "ship", id="ST-11"
+            ),
+            pytest.param(
+                "cancel", "CANCELLED", "cancel", id="ST-12"
+            ),
+        ],
+    )
+    def test_terminal_state_transition(
+        placed_shop,
+        terminal_operation,
+        expected_status,
+        invalid_operation,
+    ):
+        """LC-06 through LC-10: Reject terminal transitions."""
+        getattr(placed_shop, terminal_operation)("O1")
+    
+        assert placed_shop.orders["O1"]["status"] == expected_status
+    
+        initial_stock = deepcopy(placed_shop.stock)
+        initial_orders = deepcopy(placed_shop.orders)
+    
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests\test_order_lifecycle.py:114: Failed</failure></testcase><testcase classname="tests.test_order_lifecycle" name="test_terminal_state_transition[ST-11]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_terminal_state_transition[ST-12]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_duplicate_order_id_across_states[ST-04]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_duplicate_order_id_across_states[ST-07]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_duplicate_order_id_across_states[ST-10]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_cancellation_restores_stock_exactly_once" time="0.000" /><testcase classname="tests.test_order_lifecycle" name="test_cancel_does_not_affect_other_orders" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_ship_does_not_affect_other_orders" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_cancel_releases_stock_for_new_order" time="0.000" /><testcase classname="tests.test_order_lifecycle" name="test_unknown_order_preserves_existing_records[ship]" time="0.001" /><testcase classname="tests.test_order_lifecycle" name="test_unknown_order_preserves_existing_records[cancel]" time="0.001" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-01]" time="0.000" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-02]" time="0.000" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-03]" time="0.001" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-04]" time="0.000" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-05]" time="0.001" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-06]" time="0.001" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-07]" time="0.000" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-08]" time="0.000" /><testcase classname="tests.test_order_total" name="test_order_total_calculation[OT-09]" time="0.000" /><testcase classname="tests.test_order_total" name="test_discount_rounding[BVA-10]" time="0.000" /><testcase classname="tests.test_order_total" name="test_discount_rounding[BVA-11]" time="0.000" /><testcase classname="tests.test_order_total" name="test_discount_rounding[BVA-12]" time="0.001" /><testcase classname="tests.test_order_total" name="test_shipping_uses_original_subtotal[15000-True-False-False-12750]" time="0.001" /><testcase classname="tests.test_order_total" name="test_shipping_uses_original_subtotal[15000-True-True-True-12750]" time="0.001" /><testcase classname="tests.test_order_total" name="test_shipping_uses_original_subtotal[15000-False-True-False-14250]" time="0.001" /><testcase classname="tests.test_order_total" name="test_shipping_uses_original_subtotal[15000-False-True-True-14250]" time="0.001" /><testcase classname="tests.test_order_total" name="test_negative_order_total_subtotal[-500]" time="0.001" /><testcase classname="tests.test_order_total" name="test_negative_order_total_subtotal[-1]" time="0.001" /><testcase classname="tests.test_order_total" name="test_minimum_valid_order_total[0-1000]" time="0.001" /><testcase classname="tests.test_order_total" name="test_minimum_valid_order_total[1-1001]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S01]" time="0.001" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S02]" time="0.001" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S03]" time="0.001" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S04]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S05]" time="0.001" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S06]" time="0.001" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S07]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping_decision_table[DT-S08]" time="0.000" /><testcase classname="tests.test_shipping" name="test_standard_shipping_threshold[BVA-07]" time="0.001" /><testcase classname="tests.test_shipping" name="test_standard_shipping_threshold[BVA-08]" time="0.001" /><testcase classname="tests.test_shipping" name="test_standard_shipping_threshold[BVA-09]" time="0.001" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[True-True-15000]" time="0.000" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[True-True-15001]" time="0.000" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[True-False-15000]" time="0.001" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[True-False-15001]" time="0.001" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[False-True-15000]" time="0.001" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[False-True-15001]" time="0.001" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[False-False-15000]" time="0.001" /><testcase classname="tests.test_shipping" name="test_free_shipping_precedence[False-False-15001]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[True-True--500]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[True-True--1]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[True-False--500]" time="0.000" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[True-False--1]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[False-True--500]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[False-True--1]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[False-False--500]" time="0.001" /><testcase classname="tests.test_shipping" name="test_negative_shipping_subtotal[False-False--1]" time="0.001" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[True-True-500-0]" time="0.000" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[True-True-500-1]" time="0.000" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[True-False-500-0]" time="0.001" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[True-False-500-1]" time="0.001" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[False-True-1500-0]" time="0.001" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[False-True-1500-1]" time="0.000" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[False-False-1000-0]" time="0.001" /><testcase classname="tests.test_shipping" name="test_minimum_valid_shipping_subtotal[False-False-1000-1]" time="0.001" /><testcase classname="tests.test_starter" name="test_standard_shipping" time="0.001" /><testcase classname="tests.test_starter" name="test_order_reduces_stock" time="0.000" /></testsuite></testsuites>
