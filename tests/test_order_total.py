@@ -100,3 +100,22 @@ def test_minimum_valid_order_total(subtotal, expected):
     assert order_total(
         subtotal, False, False, False
     ) == expected
+
+@pytest.mark.parametrize(
+    "subtotal, expected_total",
+    [
+        pytest.param(5000, 6250, id="M17-01"),
+        pytest.param(14999, 15750, id="M17-02"),
+        pytest.param(15000, 14250, id="M17-03"),
+    ],
+)
+def test_coupon_preserves_express_shipping(
+    subtotal, expected_total
+):
+    """PR-05, PR-08, PR-10, PR-12: Verify coupon and express interaction."""
+    assert order_total(
+        subtotal,
+        False,
+        True,
+        True,
+    ) == expected_total
