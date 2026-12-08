@@ -1,0 +1,21 @@
+CONTROLLED MUTATION TESTING SUMMARY
+============================================================
+Total designed mutants: 17
+
+SUITE: STARTER
+Killed mutants: 1
+Surviving mutants: 16
+Invalid mutants: 0
+Timeout mutants: 0
+Preliminary mutation score: 5.88%
+
+SUITE: EXPANDED
+Killed mutants: 17
+Surviving mutants: 0
+Invalid mutants: 0
+Timeout mutants: 0
+Preliminary mutation score: 100.00%
+
+NOTE:
+Surviving mutants require manual equivalence analysis.
+Equivalent mutants must be excluded from the final score.

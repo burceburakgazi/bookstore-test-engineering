@@ -1,0 +1,3 @@
+﻿suite,total_mutants,killed,survived,invalid,timeout,preliminary_score_percent
+starter,17,1,16,0,0,5.88
+expanded,17,17,0,0,0,100.00
