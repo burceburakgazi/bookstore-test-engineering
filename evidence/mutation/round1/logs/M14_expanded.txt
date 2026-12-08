@@ -1,0 +1,286 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Bvrce\OneDrive\Masa�st�\bookstore_project\.venv\Scripts\python.exe
+rootdir: C:\Users\Bvrce\AppData\Local\Temp\tmpob0813ug
+configfile: pytest.ini
+collecting ... collected 128 items
+
+tests/test_discount.py::test_discount_decision_table[DT-D01] PASSED      [  0%]
+tests/test_discount.py::test_discount_decision_table[DT-D02] PASSED      [  1%]
+tests/test_discount.py::test_discount_decision_table[DT-D03] PASSED      [  2%]
+tests/test_discount.py::test_discount_decision_table[DT-D04] PASSED      [  3%]
+tests/test_discount.py::test_discount_decision_table[DT-D05] PASSED      [  3%]
+tests/test_discount.py::test_discount_decision_table[DT-D06] PASSED      [  4%]
+tests/test_discount.py::test_discount_decision_table[DT-D07] PASSED      [  5%]
+tests/test_discount.py::test_discount_decision_table[DT-D08] PASSED      [  6%]
+tests/test_discount.py::test_premium_discount_threshold[BVA-04] PASSED   [  7%]
+tests/test_discount.py::test_premium_discount_threshold[BVA-05] PASSED   [  7%]
+tests/test_discount.py::test_premium_discount_threshold[BVA-06] PASSED   [  8%]
+tests/test_discount.py::test_negative_discount_subtotal[True-True--500] PASSED [  9%]
+tests/test_discount.py::test_negative_discount_subtotal[True-True--1] PASSED [ 10%]
+tests/test_discount.py::test_negative_discount_subtotal[True-False--500] PASSED [ 10%]
+tests/test_discount.py::test_negative_discount_subtotal[True-False--1] PASSED [ 11%]
+tests/test_discount.py::test_negative_discount_subtotal[False-True--500] PASSED [ 12%]
+tests/test_discount.py::test_negative_discount_subtotal[False-True--1] PASSED [ 13%]
+tests/test_discount.py::test_negative_discount_subtotal[False-False--500] PASSED [ 14%]
+tests/test_discount.py::test_negative_discount_subtotal[False-False--1] PASSED [ 14%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[True-True-10-0] PASSED [ 15%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[True-True-10-1] PASSED [ 16%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[True-False-10-0] PASSED [ 17%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[True-False-10-1] PASSED [ 17%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[False-True-5-0] PASSED [ 18%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[False-True-5-1] PASSED [ 19%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[False-False-0-0] PASSED [ 20%]
+tests/test_discount.py::test_minimum_valid_discount_subtotal[False-False-0-1] PASSED [ 21%]
+tests/test_inventory.py::test_valid_order_quantities[BVA-15] FAILED      [ 21%]
+tests/test_inventory.py::test_valid_order_quantities[EP-Q03] FAILED      [ 22%]
+tests/test_inventory.py::test_valid_order_quantities[BVA-19] FAILED      [ 23%]
+tests/test_inventory.py::test_valid_order_quantities[BVA-20] FAILED      [ 24%]
+tests/test_inventory.py::test_invalid_order_quantities[EP-Q01] PASSED    [ 25%]
+tests/test_inventory.py::test_invalid_order_quantities[BVA-13] PASSED    [ 25%]
+tests/test_inventory.py::test_invalid_order_quantities[BVA-14] PASSED    [ 26%]
+tests/test_inventory.py::test_invalid_order_quantities[BVA-21] PASSED    [ 27%]
+tests/test_inventory.py::test_invalid_order_quantities[EP-Q05] PASSED    [ 28%]
+tests/test_inventory.py::test_invalid_unit_prices[EP-P01] PASSED         [ 28%]
+tests/test_inventory.py::test_invalid_unit_prices[BVA-16] PASSED         [ 29%]
+tests/test_inventory.py::test_invalid_unit_prices[BVA-17] PASSED         [ 30%]
+tests/test_inventory.py::test_minimum_valid_unit_price FAILED            [ 31%]
+tests/test_inventory.py::test_order_from_empty_stock PASSED              [ 32%]
+tests/test_inventory.py::test_order_from_single_unit_stock FAILED        [ 32%]
+tests/test_inventory.py::test_unknown_sku_rejected PASSED                [ 33%]
+tests/test_inventory.py::test_duplicate_order_id_rejected PASSED         [ 34%]
+tests/test_inventory.py::test_invalid_order_preserves_existing_orders PASSED [ 35%]
+tests/test_inventory.py::test_order_pricing_integration[INV-P01] FAILED  [ 35%]
+tests/test_inventory.py::test_order_pricing_integration[INV-P02] FAILED  [ 36%]
+tests/test_inventory.py::test_order_pricing_integration[INV-P03] FAILED  [ 37%]
+tests/test_inventory.py::test_order_pricing_integration[INV-P04] FAILED  [ 38%]
+tests/test_inventory.py::test_order_pricing_integration[INV-P05] FAILED  [ 39%]
+tests/test_inventory.py::test_multiple_orders_same_sku FAILED            [ 39%]
+tests/test_inventory.py::test_orders_for_different_skus FAILED           [ 40%]
+tests/test_inventory.py::test_insufficient_remaining_stock FAILED        [ 41%]
+tests/test_order_lifecycle.py::test_place_creates_order FAILED           [ 42%]
+tests/test_order_lifecycle.py::test_ship_placed_order PASSED             [ 42%]
+tests/test_order_lifecycle.py::test_cancel_placed_order FAILED           [ 43%]
+tests/test_order_lifecycle.py::test_unknown_order_transition[ST-02] PASSED [ 44%]
+tests/test_order_lifecycle.py::test_unknown_order_transition[ST-03] PASSED [ 45%]
+tests/test_order_lifecycle.py::test_terminal_state_transition[ST-08] PASSED [ 46%]
+tests/test_order_lifecycle.py::test_terminal_state_transition[ST-09] PASSED [ 46%]
+tests/test_order_lifecycle.py::test_terminal_state_transition[ST-11] PASSED [ 47%]
+tests/test_order_lifecycle.py::test_terminal_state_transition[ST-12] PASSED [ 48%]
+tests/test_order_lifecycle.py::test_duplicate_order_id_across_states[ST-04] PASSED [ 49%]
+tests/test_order_lifecycle.py::test_duplicate_order_id_across_states[ST-07] PASSED [ 50%]
+tests/test_order_lifecycle.py::test_duplicate_order_id_across_states[ST-10] PASSED [ 50%]
+tests/test_order_lifecycle.py::test_cancellation_restores_stock_exactly_once FAILED [ 51%]
+tests/test_order_lifecycle.py::test_cancel_does_not_affect_other_orders FAILED [ 52%]
+tests/test_order_lifecycle.py::test_ship_does_not_affect_other_orders PASSED [ 53%]
+tests/test_order_lifecycle.py::test_cancel_releases_stock_for_new_order FAILED [ 53%]
+tests/test_order_lifecycle.py::test_unknown_order_preserves_existing_records[ship] PASSED [ 54%]
+tests/test_order_lifecycle.py::test_unknown_order_preserves_existing_records[cancel] PASSED [ 55%]
+tests/test_order_total.py::test_order_total_calculation[OT-01] PASSED    [ 56%]
+tests/test_order_total.py::test_order_total_calculation[OT-02] PASSED    [ 57%]
+tests/test_order_total.py::test_order_total_calculation[OT-03] PASSED    [ 57%]
+tests/test_order_total.py::test_order_total_calculation[OT-04] PASSED    [ 58%]
+tests/test_order_total.py::test_order_total_calculation[OT-05] PASSED    [ 59%]
+tests/test_order_total.py::test_order_total_calculation[OT-06] PASSED    [ 60%]
+tests/test_order_total.py::test_order_total_calculation[OT-07] PASSED    [ 60%]
+tests/test_order_total.py::test_order_total_calculation[OT-08] PASSED    [ 61%]
+tests/test_order_total.py::test_order_total_calculation[OT-09] PASSED    [ 62%]
+tests/test_order_total.py::test_discount_rounding[BVA-10] PASSED         [ 63%]
+tests/test_order_total.py::test_discount_rounding[BVA-11] PASSED         [ 64%]
+tests/test_order_total.py::test_discount_rounding[BVA-12] PASSED         [ 64%]
+tests/test_order_total.py::test_shipping_uses_original_subtotal[15000-True-False-False-12750] PASSED [ 65%]
+tests/test_order_total.py::test_shipping_uses_original_subtotal[15000-True-True-True-12750] PASSED [ 66%]
+tests/test_order_total.py::test_shipping_uses_original_subtotal[15000-False-True-False-14250] PASSED [ 67%]
+tests/test_order_total.py::test_shipping_uses_original_subtotal[15000-False-True-True-14250] PASSED [ 67%]
+tests/test_order_total.py::test_negative_order_total_subtotal[-500] PASSED [ 68%]
+tests/test_order_total.py::test_negative_order_total_subtotal[-1] PASSED [ 69%]
+tests/test_order_total.py::test_minimum_valid_order_total[0-1000] PASSED [ 70%]
+tests/test_order_total.py::test_minimum_valid_order_total[1-1001] PASSED [ 71%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S01] PASSED      [ 71%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S02] PASSED      [ 72%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S03] PASSED      [ 73%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S04] PASSED      [ 74%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S05] PASSED      [ 75%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S06] PASSED      [ 75%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S07] PASSED      [ 76%]
+tests/test_shipping.py::test_shipping_decision_table[DT-S08] PASSED      [ 77%]
+tests/test_shipping.py::test_standard_shipping_threshold[BVA-07] PASSED  [ 78%]
+tests/test_shipping.py::test_standard_shipping_threshold[BVA-08] PASSED  [ 78%]
+tests/test_shipping.py::test_standard_shipping_threshold[BVA-09] PASSED  [ 79%]
+tests/test_shipping.py::test_free_shipping_precedence[True-True-15000] PASSED [ 80%]
+tests/test_shipping.py::test_free_shipping_precedence[True-True-15001] PASSED [ 81%]
+tests/test_shipping.py::test_free_shipping_precedence[True-False-15000] PASSED [ 82%]
+tests/test_shipping.py::test_free_shipping_precedence[True-False-15001] PASSED [ 82%]
+tests/test_shipping.py::test_free_shipping_precedence[False-True-15000] PASSED [ 83%]
+tests/test_shipping.py::test_free_shipping_precedence[False-True-15001] PASSED [ 84%]
+tests/test_shipping.py::test_free_shipping_precedence[False-False-15000] PASSED [ 85%]
+tests/test_shipping.py::test_free_shipping_precedence[False-False-15001] PASSED [ 85%]
+tests/test_shipping.py::test_negative_shipping_subtotal[True-True--500] PASSED [ 86%]
+tests/test_shipping.py::test_negative_shipping_subtotal[True-True--1] PASSED [ 87%]
+tests/test_shipping.py::test_negative_shipping_subtotal[True-False--500] PASSED [ 88%]
+tests/test_shipping.py::test_negative_shipping_subtotal[True-False--1] PASSED [ 89%]
+tests/test_shipping.py::test_negative_shipping_subtotal[False-True--500] PASSED [ 89%]
+tests/test_shipping.py::test_negative_shipping_subtotal[False-True--1] PASSED [ 90%]
+tests/test_shipping.py::test_negative_shipping_subtotal[False-False--500] PASSED [ 91%]
+tests/test_shipping.py::test_negative_shipping_subtotal[False-False--1] PASSED [ 92%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[True-True-500-0] PASSED [ 92%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[True-True-500-1] PASSED [ 93%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[True-False-500-0] PASSED [ 94%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[True-False-500-1] PASSED [ 95%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[False-True-1500-0] PASSED [ 96%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[False-True-1500-1] PASSED [ 96%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[False-False-1000-0] PASSED [ 97%]
+tests/test_shipping.py::test_minimum_valid_shipping_subtotal[False-False-1000-1] PASSED [ 98%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 99%]
+tests/test_starter.py::test_order_reduces_stock FAILED                   [100%]
+
+================================== FAILURES ===================================
+_____________________ test_valid_order_quantities[BVA-15] _____________________
+tests\test_inventory.py:32: in test_valid_order_quantities
+    assert shop.stock["A"] == expected_stock
+E   assert 6 == 4
+_____________________ test_valid_order_quantities[EP-Q03] _____________________
+tests\test_inventory.py:32: in test_valid_order_quantities
+    assert shop.stock["A"] == expected_stock
+E   assert 7 == 3
+_____________________ test_valid_order_quantities[BVA-19] _____________________
+tests\test_inventory.py:32: in test_valid_order_quantities
+    assert shop.stock["A"] == expected_stock
+E   assert 9 == 1
+_____________________ test_valid_order_quantities[BVA-20] _____________________
+tests\test_inventory.py:32: in test_valid_order_quantities
+    assert shop.stock["A"] == expected_stock
+E   assert 10 == 0
+________________________ test_minimum_valid_unit_price ________________________
+tests\test_inventory.py:95: in test_minimum_valid_unit_price
+    assert shop.stock["A"] == 4
+E   assert 6 == 4
+______________________ test_order_from_single_unit_stock ______________________
+tests\test_inventory.py:119: in test_order_from_single_unit_stock
+    assert shop.stock["A"] == 0
+E   assert 2 == 0
+___________________ test_order_pricing_integration[INV-P01] ___________________
+tests\test_inventory.py:200: in test_order_pricing_integration
+    assert shop.stock["A"] == 3
+E   assert 7 == 3
+___________________ test_order_pricing_integration[INV-P02] ___________________
+tests\test_inventory.py:200: in test_order_pricing_integration
+    assert shop.stock["A"] == 3
+E   assert 7 == 3
+___________________ test_order_pricing_integration[INV-P03] ___________________
+tests\test_inventory.py:200: in test_order_pricing_integration
+    assert shop.stock["A"] == 3
+E   assert 7 == 3
+___________________ test_order_pricing_integration[INV-P04] ___________________
+tests\test_inventory.py:200: in test_order_pricing_integration
+    assert shop.stock["A"] == 3
+E   assert 7 == 3
+___________________ test_order_pricing_integration[INV-P05] ___________________
+tests\test_inventory.py:200: in test_order_pricing_integration
+    assert shop.stock["A"] == 3
+E   assert 7 == 3
+________________________ test_multiple_orders_same_sku ________________________
+tests\test_inventory.py:212: in test_multiple_orders_same_sku
+    assert shop.stock["A"] == 2
+E   assert 8 == 2
+_______________________ test_orders_for_different_skus ________________________
+tests\test_inventory.py:224: in test_orders_for_different_skus
+    assert shop.stock == {
+E   AssertionError: assert {'A': 7, 'B': 13, 'C': 0} == {'A': 3, 'B': 7, 'C': 0}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'A': 7} != {'A': 3}
+E     {'B': 13} != {'B': 7}
+E     
+E     Full diff:...
+E     
+E     ...Full output truncated (11 lines hidden), use '-vv' to show
+______________________ test_insufficient_remaining_stock ______________________
+tests\test_inventory.py:242: in test_insufficient_remaining_stock
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________________ test_place_creates_order ___________________________
+tests\test_order_lifecycle.py:27: in test_place_creates_order
+    assert shop.stock == {"A": 3, "B": 10}
+E   AssertionError: assert {'A': 7, 'B': 10} == {'A': 3, 'B': 10}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'A': 7} != {'A': 3}
+E     
+E     Full diff:
+E       {...
+E     
+E     ...Full output truncated (6 lines hidden), use '-vv' to show
+__________________________ test_cancel_placed_order ___________________________
+tests\test_order_lifecycle.py:58: in test_cancel_placed_order
+    assert placed_shop.stock == {"A": 5, "B": 10}
+E   AssertionError: assert {'A': 9, 'B': 10} == {'A': 5, 'B': 10}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'A': 9} != {'A': 5}
+E     
+E     Full diff:
+E       {...
+E     
+E     ...Full output truncated (6 lines hidden), use '-vv' to show
+________________ test_cancellation_restores_stock_exactly_once ________________
+tests\test_order_lifecycle.py:151: in test_cancellation_restores_stock_exactly_once
+    assert placed_shop.stock["A"] == 3
+E   assert 7 == 3
+__________________ test_cancel_does_not_affect_other_orders ___________________
+tests\test_order_lifecycle.py:179: in test_cancel_does_not_affect_other_orders
+    assert shop.stock == {"A": 4, "B": 7}
+E   AssertionError: assert {'A': 10, 'B': 13} == {'A': 4, 'B': 7}
+E     
+E     Differing items:
+E     {'A': 10} != {'A': 4}
+E     {'B': 13} != {'B': 7}
+E     
+E     Full diff:
+E       {...
+E     
+E     ...Full output truncated (9 lines hidden), use '-vv' to show
+__________________ test_cancel_releases_stock_for_new_order ___________________
+tests\test_order_lifecycle.py:205: in test_cancel_releases_stock_for_new_order
+    assert placed_shop.stock == {"A": 1, "B": 10}
+E   AssertionError: assert {'A': 13, 'B': 10} == {'A': 1, 'B': 10}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'A': 13} != {'A': 1}
+E     
+E     Full diff:
+E       {...
+E     
+E     ...Full output truncated (5 lines hidden), use '-vv' to show
+__________________________ test_order_reduces_stock ___________________________
+tests\test_starter.py:12: in test_order_reduces_stock
+    assert shop.stock['A'] == 3
+E   assert 7 == 3
+- generated xml file: C:\Users\Bvrce\OneDrive\Masa�st�\bookstore_project\evidence\mutation\round1\logs\M14_expanded.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_inventory.py::test_valid_order_quantities[BVA-15] - assert ...
+FAILED tests/test_inventory.py::test_valid_order_quantities[EP-Q03] - assert ...
+FAILED tests/test_inventory.py::test_valid_order_quantities[BVA-19] - assert ...
+FAILED tests/test_inventory.py::test_valid_order_quantities[BVA-20] - assert ...
+FAILED tests/test_inventory.py::test_minimum_valid_unit_price - assert 6 == 4
+FAILED tests/test_inventory.py::test_order_from_single_unit_stock - assert 2 ...
+FAILED tests/test_inventory.py::test_order_pricing_integration[INV-P01] - ass...
+FAILED tests/test_inventory.py::test_order_pricing_integration[INV-P02] - ass...
+FAILED tests/test_inventory.py::test_order_pricing_integration[INV-P03] - ass...
+FAILED tests/test_inventory.py::test_order_pricing_integration[INV-P04] - ass...
+FAILED tests/test_inventory.py::test_order_pricing_integration[INV-P05] - ass...
+FAILED tests/test_inventory.py::test_multiple_orders_same_sku - assert 8 == 2
+FAILED tests/test_inventory.py::test_orders_for_different_skus - AssertionErr...
+FAILED tests/test_inventory.py::test_insufficient_remaining_stock - Failed: D...
+FAILED tests/test_order_lifecycle.py::test_place_creates_order - AssertionErr...
+FAILED tests/test_order_lifecycle.py::test_cancel_placed_order - AssertionErr...
+FAILED tests/test_order_lifecycle.py::test_cancellation_restores_stock_exactly_once
+FAILED tests/test_order_lifecycle.py::test_cancel_does_not_affect_other_orders
+FAILED tests/test_order_lifecycle.py::test_cancel_releases_stock_for_new_order
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+======================= 20 failed, 108 passed in 0.40s ========================
+
